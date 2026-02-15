@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infinity Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:black;
+color:white;
+text-align:center;
+}
+
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s ease;
+}
+
+.hidden{opacity:0; pointer-events:none; transform:scale(1.2);}
+
+button{
+padding:15px 35px;
+margin:15px;
+border:none;
+border-radius:50px;
+background:#ff4da6;
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+box-shadow:0 0 20px #ff4da6;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.15);
+box-shadow:0 0 35px hotpink;
+}
+
+h1{
+font-size:2rem;
+text-shadow:0 0 20px pink;
+}
+
+.train{
+position:absolute;
+width:200%;
+height:100%;
+background:linear-gradient(90deg,#ffb6c1,#ff69b4,#ff1493);
+animation:moveTrain 2s linear forwards;
+z-index:-1;
+}
+
+@keyframes moveTrain{
+0%{transform:translateX(-100%);}
+100%{transform:translateX(0);}
+}
+
+.cave{
+position:absolute;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#330000,#000000);
+animation:zoomCave 2s forwards;
+z-index:-1;
+}
+
+@keyframes zoomCave{
+0%{transform:scale(3);}
+100%{transform:scale(1);}
+}
+
+.gift{
+font-size:5rem;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0);}
+to{transform:translateY(-20px);}
+}
+
+.heartExplosion{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+color:red;
+animation:explode 2s forwards;
+}
+
+@keyframes explode{
+0%{opacity:1; transform:translate(0,0);}
+100%{opacity:0; transform:translate(calc(200px - 400px * random()), -300px);}
+}
+
+.paper{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 30px pink;
+}
+
+.bigHeart{
+font-size:6rem;
+animation:pulse 1s infinite;
+cursor:pointer;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.zoomIn{
+animation:zoomIn 1.5s forwards;
+}
+
+@keyframes zoomIn{
+0%{transform:scale(1);}
+100%{transform:scale(4);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="q1" class="scene">
+<h1>Do you like Ifti? 💖</h1>
+<button onclick="next('q2','train')">Yes</button>
+<button onclick="next('q2','train')">No</button>
+</div>
+
+<div id="q2" class="scene hidden">
+<h1>Do you love Ifti? 💕</h1>
+<button onclick="next('gift','cave')">Yes</button>
+<button onclick="next('gift','cave')">Yes</button>
+</div>
+
+<div id="gift" class="scene hidden">
+<h1>Ifti wants to give you something 🎁</h1>
+<div class="gift">🎁</div>
+<button onclick="openGift()">Click to see what's inside</button>
+</div>
+
+<div id="paperScene" class="scene hidden">
+<h1>Message Inside 💌</h1>
+<div class="paper">I love you to infinity and beyond ❤️</div>
+<button onclick="showHeart()">Go to Ifti's Heart 💖</button>
+</div>
+
+<div id="heartScene" class="scene hidden">
+<h1>Click the heart ❤️</h1>
+<div class="bigHeart" onclick="revealName()">❤️</div>
+</div>
+
+<div id="finalScene" class="scene hidden">
+<h1>Inside the Heart 💘</h1>
+<div class="paper">Maria</div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+function fadeMusic(){
+music.volume=0;
+music.play();
+let fade=setInterval(()=>{
+if(music.volume<0.6) music.volume+=0.05;
+else clearInterval(fade);
+},200);
+}
+
+function next(nextId,effect){
+fadeMusic();
+document.querySelectorAll('.scene').forEach(s=>s.classList.add('hidden'));
+if(effect==='train'){
+let t=document.createElement('div');
+t.className='train';
+document.body.appendChild(t);
+setTimeout(()=>t.remove(),2000);
+}
+if(effect==='cave'){
+let c=document.createElement('div');
+c.className='cave';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),2000);
+}
+setTimeout(()=>{
+document.getElementById(nextId).classList.remove('hidden');
+},1000);
+}
+
+function openGift(){
+next('paperScene');
+let explosion=document.createElement('div');
+explosion.className='heartExplosion';
+for(let i=0;i<30;i++){
+let h=document.createElement('div');
+h.className='heart';
+h.style.left=Math.random()*window.innerWidth+'px';
+h.style.top=Math.random()*window.innerHeight+'px';
+h.innerHTML="❤️";
+explosion.appendChild(h);
+}
+document.body.appendChild(explosion);
+setTimeout(()=>explosion.remove(),2000);
+}
+
+function showHeart(){
+next('heartScene');
+}
+
+function revealName(){
+document.getElementById('heartScene').classList.add('zoomIn');
+setTimeout(()=>{
+next('finalScene');
+},1500);
+}
+</script>
+
+</body>
+</html>
